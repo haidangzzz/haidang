@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Câu hỏi</title>
+<style>
+  body { font-family: Arial; text-align: center; margin-top: 50px; }
+  button { padding: 10px 20px; font-size: 18px; margin: 10px; cursor: pointer; }
+  #message { font-size: 20px; margin-top: 20px; }
+</style>
+</head>
+<body>
+  <h2>Nếu có một cơ hội thì có chọn quay lại, bất chấp tất cả mọi thứ và cho nhau 1 cơ hội, không biết đến đâu nhưng có?</h2>
+  <button onclick="guiTraLoi('Có')">Có</button>
+  <button onclick="guiTraLoi('Không')">Không</button>
+  <p id="message"></p>
+
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbw3ZaPO-ATv-PLxKIMkns7J1HNx3kfQntkMSv8oqpzMBP1iskevkj5r4T4zuJO4phma/exec"
+function guiTraLoi(choice) {
+  fetch(API_URL, {
+    method: "POST",
+    body: JSON.stringify({ choice: choice }),
+    headers: { "Content-Type": "application/json" }
+  })
+  .then(res => res.text())
+  .then(() => {
+    if (choice === "Có") {
+      document.getElementById("message").innerText = "❤️ Yeah cảm ơn vì đã chọn tiếp tục nhé";
+    } else {
+      document.getElementById("message").innerText = "😢 Không sao đâu, em vẫn sẽ cố chấp như vậy thôi";
+    }
+  })
+  .catch(err => alert("Lỗi gửi dữ liệu: " + err));
+}
+</script>
+</body>
+</html>
